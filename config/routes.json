@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "note": "「操作 × 表型」→ 方法序列。rule（规则）不在表里，它永远先跑，失败才查这张表。",
+  "abstain_conf": 0.45,
+  "budget": 2,
+  "methods": {
+    "rule": {"cost": 0.0, "note": "link+decompose+execute，纯代码"},
+    "colsem": {"cost": 0.8, "note": "列语义定位：列名靠模型选，行靠词面，模型只回列号"},
+    "form": {"cost": 0.2, "note": "键值对读取，只对属性值/横排键值表"},
+    "pick": {"cost": 1.0, "note": "qwen-plus 在编号视图里指位置，值仍由 execute 取"},
+    "code": {"cost": 1.2, "deferred": true, "note": "并行后处理，不占主循环"}
+  },
+  "prepend": {
+    "locate": ["colsem"],
+    "list": ["colsem"],
+    "argmax": ["colsem"],
+    "period_values": ["colsem"]
+  },
+  "routes": {
+    "locate": {
+      "relational": ["pick", "code"],
+      "multi_header": ["pick", "code"],
+      "attribute_value": ["form", "pick"],
+      "horizontal_kv": ["form", "pick"],
+      "financial": ["pick", "code"],
+      "sectioned": ["pick"],
+      "broken": [],
+      "unknown": ["pick"]
+    },
+    "list": {
+      "relational": ["pick"],
+      "multi_header": ["pick"],
+      "attribute_value": ["form", "pick"],
+      "horizontal_kv": ["form", "pick"],
+      "financial": ["pick"],
+      "sectioned": ["pick"],
+      "broken": [],
+      "unknown": ["pick"]
+    },
+    "count": {
+      "relational": ["pick", "code"],
+      "multi_header": ["pick"],
+      "attribute_value": ["form", "pick"],
+      "horizontal_kv": ["form", "pick"],
+      "financial": ["pick"],
+      "sectioned": ["pick"],
+      "broken": [],
+      "unknown": ["pick"]
+    },
+    "sum": {
+      "relational": ["code", "pick"],
+      "multi_header": ["code", "pick"],
+      "financial": ["code", "pick"],
+      "sectioned": ["code", "pick"],
+      "attribute_value": ["form"],
+      "horizontal_kv": ["form"],
+      "broken": [],
+      "unknown": ["code", "pick"]
+    },
+    "diff": {
+      "relational": ["code", "pick"],
+      "multi_header": ["code", "pick"],
+      "financial": ["code", "pick"],
+      "sectioned": ["code", "pick"],
+      "attribute_value": ["code", "pick"],
+      "horizontal_kv": ["code", "pick"],
+      "broken": [],
+      "unknown": ["code", "pick"]
+    },
+    "argmax": {
+      "relational": ["code", "pick"],
+      "multi_header": ["code", "pick"],
+      "financial": ["code", "pick"],
+      "sectioned": ["pick", "code"],
+      "attribute_value": ["form", "pick"],
+      "horizontal_kv": ["form", "pick"],
+      "broken": [],
+      "unknown": ["pick", "code"]
+    },
+    "describe": {
+      "relational": ["pick"],
+      "multi_header": ["pick"],
+      "financial": ["pick"],
+      "sectioned": ["pick"],
+      "attribute_value": ["form", "pick"],
+      "horizontal_kv": ["form", "pick"],
+      "broken": [],
+      "unknown": ["pick"]
+    },
+    "period_values": {
+      "financial": ["pick", "code"],
+      "multi_header": ["pick", "code"],
+      "relational": ["pick"],
+      "sectioned": ["pick"],
+      "attribute_value": ["pick"],
+      "horizontal_kv": ["pick"],
+      "broken": [],
+      "unknown": ["pick"]
+    },
+    "boolean": {
+      "relational": ["pick"],
+      "multi_header": ["pick"],
+      "financial": ["pick"],
+      "sectioned": ["pick"],
+      "attribute_value": ["form", "pick"],
+      "horizontal_kv": ["form", "pick"],
+      "broken": [],
+      "unknown": ["pick"]
+    }
+  },
+  "feedback": {
+    "F_CROSS_ROW": {"prefer": ["pick"], "ban": [], "note": "指错了行：换行匹配，不换列"},
+    "E_ung_no_row": {"prefer": ["pick"], "ban": [], "note": "行没链接上：让模型指行号"},
+    "E_ung_no_col": {"prefer": ["pick"], "ban": [], "note": "列没链接上：让模型指列"},
+    "E_ung_no_section": {"prefer": ["pick"], "ban": [], "note": "分区没链接上：让模型指分区标题"},
+    "E_period_col_missing": {"prefer": ["pick"], "ban": [], "note": "期别列没找到"},
+    "F_FORMAT_NUMBER": {"prefer": ["pick", "code"], "ban": [], "note": "取到的是文字不是数：位置错了"},
+    "F_FORMAT_ARRAY": {"prefer": ["pick"], "ban": [], "note": "多值只解出一项：换多格读取"},
+    "F_ARRAY_HAS_EMPTY": {"prefer": ["pick"], "ban": [], "note": "数组里有空项"},
+    "F_NOT_IN_SOURCE": {"prefer": ["pick"], "ban": ["code"], "note": "值不在原文：模型在编，别再让它写代码"},
+    "F_COUNT_ZERO": {"prefer": ["pick"], "ban": [], "note": "计数为 0：条件没匹配上"},
+    "F_UNIT_NOT_CONVERTED": {"prefer": ["code"], "ban": [], "note": "单位没换算：交给代码"},
+    "E_non_numeric": {"prefer": ["pick", "code"], "ban": [], "note": "取到了标签文字：换数值列"},
+    "E_meta_none": {"prefer": [], "ban": ["pick", "code"], "note": "元信息题不查位置"},
+    "E_grid_no_header": {"prefer": [], "ban": ["pick", "code"], "note": "表本身没表头：位置法看不到，需重识别"},
+    "E_grid_fragment": {"prefer": [], "ban": ["pick", "code"], "note": "表不成立：先修识别"},
+    "E_no_grid": {"prefer": [], "ban": ["pick", "code"], "note": "没读出网格"},
+    "E_no_table": {"prefer": [], "ban": ["pick", "code"], "note": "没选到表"}
+  }
+}

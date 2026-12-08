@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-label="Six-stage table understanding pipeline">
+  <defs>
+    <style>
+      .box { fill:#f1f5f9; stroke:#cbd5e1; stroke-width:1.5; rx:10; }
+      .core { fill:#e0e7ff; stroke:#6366f1; stroke-width:2; }
+      .t  { font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; fill:#0f172a; }
+      .ttl{ font-size:15px; font-weight:700; }
+      .sub{ font-size:11px; fill:#475569; }
+      .note{ font-size:11px; fill:#334155; }
+      .src{ fill:#ffffff; stroke:#94a3b8; stroke-width:1.2; rx:8; }
+    </style>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- inputs -->
+  <rect class="src" x="30"  y="24" width="200" height="44"/>
+  <text class="t sub" x="130" y="51" text-anchor="middle" style="font-size:12px;fill:#0f172a">PDF 原生文字层</text>
+
+  <rect class="src" x="270" y="24" width="200" height="44"/>
+  <text class="t sub" x="370" y="51" text-anchor="middle" style="font-size:12px;fill:#0f172a">图像 OCR（qwen-vl-ocr）</text>
+
+  <rect class="src" x="510" y="24" width="220" height="44"/>
+  <text class="t sub" x="620" y="51" text-anchor="middle" style="font-size:12px;fill:#0f172a">结构复核（qwen3-vl-plus）</text>
+
+  <line x1="130" y1="68" x2="130" y2="108" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="370" y1="68" x2="370" y2="108" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="620" y1="68" x2="620" y2="108" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- stage 1 -->
+  <rect class="box" x="20" y="112" width="150" height="86"/>
+  <text class="t ttl" x="95" y="142" text-anchor="middle">① intake</text>
+  <text class="t sub" x="95" y="164" text-anchor="middle">渲染 · 补线 · 旋转</text>
+  <text class="t sub" x="95" y="181" text-anchor="middle">PDF 网格 / HTML</text>
+
+  <!-- stage 2 -->
+  <rect class="box core" x="190" y="112" width="150" height="86"/>
+  <text class="t ttl" x="265" y="142" text-anchor="middle">② Grid</text>
+  <text class="t sub" x="265" y="164" text-anchor="middle">单元文本 · 坐标</text>
+  <text class="t sub" x="265" y="181" text-anchor="middle">rowspan / colspan</text>
+
+  <!-- stage 3 -->
+  <rect class="box" x="360" y="112" width="150" height="86"/>
+  <text class="t ttl" x="435" y="142" text-anchor="middle">③ TableModel</text>
+  <text class="t sub" x="435" y="164" text-anchor="middle">逻辑行列 · 表头层级</text>
+  <text class="t sub" x="435" y="181" text-anchor="middle">行标签 · 单位</text>
+
+  <!-- stage 4 -->
+  <rect class="box" x="530" y="112" width="150" height="86"/>
+  <text class="t ttl" x="605" y="142" text-anchor="middle">④ Query</text>
+  <text class="t sub" x="605" y="164" text-anchor="middle">单值 · 数组 · 计数</text>
+  <text class="t sub" x="605" y="181" text-anchor="middle">筛选 · 加总 · 比例</text>
+
+  <!-- stage 5 -->
+  <rect class="box" x="700" y="112" width="150" height="86"/>
+  <text class="t ttl" x="775" y="142" text-anchor="middle">⑤ Structure</text>
+  <text class="t sub" x="775" y="164" text-anchor="middle">row_count / col_count</text>
+  <text class="t sub" x="775" y="181" text-anchor="middle">cells + 合并范围</text>
+
+  <!-- stage 6 -->
+  <rect class="box" x="870" y="112" width="110" height="86"/>
+  <text class="t ttl" x="925" y="142" text-anchor="middle">⑥ Delivery</text>
+  <text class="t sub" x="925" y="164" text-anchor="middle">口径整形</text>
+  <text class="t sub" x="925" y="181" text-anchor="middle">submission.xlsx</text>
+
+  <!-- arrows -->
+  <line x1="170" y1="155" x2="188" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="340" y1="155" x2="358" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="510" y1="155" x2="528" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="680" y1="155" x2="698" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="850" y1="155" x2="868" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- feedback band -->
+  <path d="M605,202 C605,250 265,250 265,202" fill="none" stroke="#6366f1" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  <text class="t note" x="435" y="268" text-anchor="middle" style="fill:#4338ca">算术闭合校验：合计 = 分项之和 · 差额 = 期末 − 期初 · 比例 = 部分 / 整体</text>
+
+  <text class="t note" x="925" y="232" text-anchor="middle" style="fill:#059669">908 题 · 0 空答案 · 0 越界</text>
+  <text class="t note" x="265" y="232" text-anchor="middle" style="fill:#4338ca">唯一一等公民：表格对象</text>
+
+  <text class="t note" x="500" y="330" text-anchor="middle" style="fill:#64748b">模型只做弱信号（补文本 / 结构复核），答案由规则层从结构证据推出</text>
+  <text class="t note" x="500" y="352" text-anchor="middle" style="fill:#94a3b8">无文件名 / 题号 / 固定坐标分支</text>
+</svg>
